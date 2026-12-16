@@ -1,3 +1,5 @@
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
 export { YadoyaBookingSession } from './objects/YadoyaBookingSession.js';
 export { YadoyaListing } from './objects/YadoyaListing.js';
 export { YadoyaProperty } from './objects/YadoyaProperty.js';

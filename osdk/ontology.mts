@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yadoya under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,92 +128,25 @@ export const objYadoyaProperty = defineObject({
   apiName: "YadoyaProperty",
   displayName: "Yadoya Property",
   pluralDisplayName: "Yadoya Propertys",
-  description: "A hotel or accommodation facility listed on the Yadoya platform, classified under ISIC Rev.5 5540.",
+  description: "A physical hotel or accommodation facility registered on the Yadoya platform, with ISIC classification and availability metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     propertyName: str(),
-    locationCode: str(),
+    isicCode: str(),
+    locationCountry: str(),
     starRating: int(),
-    isAcceptingReservations: bool(),
-    lastInventorySync: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objYadoyaReservation = defineObject({
-  apiName: "YadoyaReservation",
-  displayName: "Yadoya Reservation",
-  pluralDisplayName: "Yadoya Reservations",
-  description: "A booking record for a specific stay at a Yadoya-listed property, initiated by either a human user or an AI agent.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    guestName: str(),
-    checkInDate: ts(),
-    checkOutDate: ts(),
-    totalAmount: dbl(),
-    initiatorType: str(),
-    isConfirmed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objYadoyaSettlement = defineObject({
-  apiName: "YadoyaSettlement",
-  displayName: "Yadoya Settlement",
-  pluralDisplayName: "Yadoya Settlements",
-  description: "A financial settlement record tied to a reservation, tracking affiliate commission and payment flow.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    commissionRate: dbl(),
-    settlementAmount: dbl(),
-    settlementStatus: str(),
-    processedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objYadoyaTitheRecord = defineObject({
-  apiName: "YadoyaTitheRecord",
-  displayName: "Yadoya Tithe Record",
-  pluralDisplayName: "Yadoya Tithe Records",
-  description: "A tithe tracking entry recording platform revenue attribution per booking cycle, per the tithe.ts domain module.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    titheAmount: dbl(),
-    tithePeriod: str(),
-    isReconciled: bool(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalRooms: int(),
+    lastSyncedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,21 +156,24 @@ export const objYadoyaListing = defineObject({
   apiName: "YadoyaListing",
   displayName: "Yadoya Listing",
   pluralDisplayName: "Yadoya Listings",
-  description: "A search listing entry representing an individual room or rate plan available under a property, per listing.ts.",
+  description: "A bookable room-rate combination for a property, representing a specific date range and pricing tier.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    roomType: str(),
-    nightlyRate: dbl(),
-    availableNights: int(),
+    listingCode: str(),
+    baseRate: dbl(),
+    currencyCode: str(),
     isAvailable: bool(),
-    lastPriceUpdate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    availabilityRefreshedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,27 +183,110 @@ export const objYadoyaBookingSession = defineObject({
   apiName: "YadoyaBookingSession",
   displayName: "Yadoya Booking Session",
   pluralDisplayName: "Yadoya Booking Sessions",
-  description: "A session record tracking an active booking flow, whether initiated via MCP protocol by an AI agent or via the web UI by a human.",
+  description: "An ephemeral booking session initiated by either an AI Agent via MCP or a human user through the Web UI.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sessionOrigin: str(),
-    languageCode: str(),
-    startedAt: ts(),
-    isAbandoned: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    initiatorType: str(),
+    sessionStartedAt: ts(),
+    sessionClosedAt: ts(),
+    isClosed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPropertyHasListings = defineLink({
-  apiName: "propertyHasListings",
+export const objYadoyaReservation = defineObject({
+  apiName: "YadoyaReservation",
+  displayName: "Yadoya Reservation",
+  pluralDisplayName: "Yadoya Reservations",
+  description: "A confirmed hotel reservation resulting from a completed booking session.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    confirmationCode: str(),
+    checkInDate: ts(),
+    checkOutDate: ts(),
+    guestCount: int(),
+    totalAmount: dbl(),
+    isConfirmed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objYadoyaSettlement = defineObject({
+  apiName: "YadoyaSettlement",
+  displayName: "Yadoya Settlement",
+  pluralDisplayName: "Yadoya Settlements",
+  description: "A financial settlement record for a confirmed reservation, tracking affiliate commission and payment flow.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    settlementAmount: dbl(),
+    commissionRate: dbl(),
+    processedAt: ts(),
+    isReconciled: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objYadoyaTitheRecord = defineObject({
+  apiName: "YadoyaTitheRecord",
+  displayName: "Yadoya Tithe Record",
+  pluralDisplayName: "Yadoya Tithe Records",
+  description: "A tithe or tithe-obligation record tracking revenue distribution per business plan phase.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    titheAmount: dbl(),
+    phaseNumber: int(),
+    reconciledAt: ts(),
+    isReconciled: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkPropertyHasListing = defineLink({
+  apiName: "propertyHasListing",
   one: {
     object: objYadoyaProperty,
     metadata: {
@@ -236,86 +299,17 @@ export const linkPropertyHasListings = defineLink({
   toMany: {
     object: objYadoyaListing,
     metadata: {
-      apiName: "parentProperty",
-      displayName: "parentProperty",
-      pluralDisplayName: "parentProperty",
+      apiName: "propertyRef",
+      displayName: "propertyRef",
+      pluralDisplayName: "propertyRef",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkListingBookedAsReservation = defineLink({
-  apiName: "listingBookedAsReservation",
-  one: {
-    object: objYadoyaListing,
-    metadata: {
-      apiName: "reservations",
-      displayName: "reservations",
-      pluralDisplayName: "reservations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objYadoyaReservation,
-    metadata: {
-      apiName: "sourceListing",
-      displayName: "sourceListing",
-      pluralDisplayName: "sourceListing",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkReservationSettledBy = defineLink({
-  apiName: "reservationSettledBy",
-  one: {
-    object: objYadoyaReservation,
-    metadata: {
-      apiName: "settlements",
-      displayName: "settlements",
-      pluralDisplayName: "settlements",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objYadoyaSettlement,
-    metadata: {
-      apiName: "settledReservation",
-      displayName: "settledReservation",
-      pluralDisplayName: "settledReservation",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSettlementContributesToTithe = defineLink({
-  apiName: "settlementContributesToTithe",
-  one: {
-    object: objYadoyaSettlement,
-    metadata: {
-      apiName: "titheRecords",
-      displayName: "titheRecords",
-      pluralDisplayName: "titheRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objYadoyaTitheRecord,
-    metadata: {
-      apiName: "contributingSettlement",
-      displayName: "contributingSettlement",
-      pluralDisplayName: "contributingSettlement",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSessionProducedReservation = defineLink({
-  apiName: "sessionProducedReservation",
+export const linkBookingSessionCreatedReservation = defineLink({
+  apiName: "bookingSessionCreatedReservation",
   one: {
     object: objYadoyaBookingSession,
     metadata: {
@@ -328,24 +322,158 @@ export const linkSessionProducedReservation = defineLink({
   toMany: {
     object: objYadoyaReservation,
     metadata: {
-      apiName: "originSession",
-      displayName: "originSession",
-      pluralDisplayName: "originSession",
+      apiName: "bookingSession",
+      displayName: "bookingSession",
+      pluralDisplayName: "bookingSession",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkReservationHasSettlement = defineLink({
+  apiName: "reservationHasSettlement",
+  one: {
+    object: objYadoyaReservation,
+    metadata: {
+      apiName: "settlements",
+      displayName: "settlements",
+      pluralDisplayName: "settlements",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYadoyaSettlement,
+    metadata: {
+      apiName: "reservation",
+      displayName: "reservation",
+      pluralDisplayName: "reservation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSettlementGeneratesTithe = defineLink({
+  apiName: "settlementGeneratesTithe",
+  one: {
+    object: objYadoyaSettlement,
+    metadata: {
+      apiName: "titheRecords",
+      displayName: "titheRecords",
+      pluralDisplayName: "titheRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYadoyaTitheRecord,
+    metadata: {
+      apiName: "settlement",
+      displayName: "settlement",
+      pluralDisplayName: "settlement",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkListingBookedInSession = defineLink({
+  apiName: "listingBookedInSession",
+  one: {
+    object: objYadoyaListing,
+    metadata: {
+      apiName: "bookingSessions",
+      displayName: "bookingSessions",
+      pluralDisplayName: "bookingSessions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYadoyaBookingSession,
+    metadata: {
+      apiName: "listing",
+      displayName: "listing",
+      pluralDisplayName: "listing",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yadoyaHotelBookingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yadoyaHotelBookingGovernedRecords",
+      displayName: "yadoyaHotelBookingGovernedRecords",
+      pluralDisplayName: "yadoyaHotelBookingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYadoyaProperty,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yadoyaHotelBookingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yadoyaHotelBookingDomainItems",
+      displayName: "yadoyaHotelBookingDomainItems",
+      pluralDisplayName: "yadoyaHotelBookingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYadoyaProperty,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCloseYadoyaBookingSession = defineCreateObjectAction({
+  objectType: objYadoyaBookingSession,
+  apiName: "close-yadoya-booking-session",
+  displayName: "Close Booking Session",
+  description: "Closes an active booking session, setting isClosed to true and recording the sessionClosedAt timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    initiatorType: reqStr(),
+    sessionStartedAt: reqTs(),
+    sessionClosedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionConfirmYadoyaReservation = defineCreateObjectAction({
   objectType: objYadoyaReservation,
   apiName: "confirm-yadoya-reservation",
   displayName: "Confirm Reservation",
-  description: "Marks a reservation as confirmed, triggering downstream settlement processing.",
+  description: "Marks a reservation as confirmed by the hotel, setting isConfirmed to true and assigning the confirmationCode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    guestName: reqStr(),
+    confirmationCode: reqStr(),
     checkInDate: reqTs(),
     checkOutDate: reqTs(),
     egressPermitted: reqBool(),
@@ -360,13 +488,13 @@ export const actionProcessYadoyaSettlement = defineCreateObjectAction({
   objectType: objYadoyaSettlement,
   apiName: "process-yadoya-settlement",
   displayName: "Process Settlement",
-  description: "Transitions a settlement from pending to processed status and records the processedAt timestamp.",
+  description: "Processes a settlement record by computing the commission amount and setting processedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    commissionRate: reqDbl(),
     settlementAmount: reqDbl(),
-    settlementStatus: reqStr(),
+    commissionRate: reqDbl(),
+    processedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,13 +507,13 @@ export const actionReconcileYadoyaTithe = defineCreateObjectAction({
   objectType: objYadoyaTitheRecord,
   apiName: "reconcile-yadoya-tithe",
   displayName: "Reconcile Tithe",
-  description: "Marks a tithe record as reconciled against platform revenue for the given billing period.",
+  description: "Reconciles a tithe record against the associated settlement, marking it as reconciled.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     titheAmount: reqDbl(),
-    tithePeriod: reqStr(),
-    isReconciled: reqBool(),
+    phaseNumber: reqInt(),
+    reconciledAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,32 +526,13 @@ export const actionRefreshYadoyaListingAvailability = defineCreateObjectAction({
   objectType: objYadoyaListing,
   apiName: "refresh-yadoya-listing-availability",
   displayName: "Refresh Listing Availability",
-  description: "Updates availableNights and isAvailable for a listing based on current inventory sync.",
+  description: "Refreshes the availability status of a listing from the external hotel inventory source and updates availabilityRefreshedAt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    roomType: reqStr(),
-    nightlyRate: reqDbl(),
-    availableNights: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCloseYadoyaBookingSession = defineCreateObjectAction({
-  objectType: objYadoyaBookingSession,
-  apiName: "close-yadoya-booking-session",
-  displayName: "Close Booking Session",
-  description: "Closes an active booking session, marking it as abandoned if no reservation was produced.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sessionOrigin: reqStr(),
-    languageCode: reqStr(),
-    startedAt: reqTs(),
+    listingCode: reqStr(),
+    baseRate: reqDbl(),
+    currencyCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-yadoya
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.yadoyahotelbooking.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-yadoya")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2111)
+    (:md/sha256 "5b64965d1139e50f8d1b7c7d562cbaff8962ecc64c0b8bbd8bfadfbd10302699"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6427)
+    (:md/sha256 "3d4cfaae921657ed785a1ff46fb867f0c15711591f03267188a4164bcac3e5d9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 6619)
+    (:md/sha256 "baf1199c4aa3383b945d7b830d6ca8d01f94f23b0aeac84fa13f0e7a51021d89"))
+
+)

@@ -18,24 +18,33 @@ import type {
 
 export namespace YadoyaSettlement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'commissionRate'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isReconciled'
+    | 'ontologyVerificationState'
     | 'processedAt'
+    | 'repositoryAnchorId'
     | 'settlementAmount'
-    | 'settlementStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly settledReservation: $SingleLinkAccessor<YadoyaReservation>;
+    readonly reservation: $SingleLinkAccessor<YadoyaReservation>;
     readonly titheRecords: YadoyaTitheRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +84,33 @@ export namespace YadoyaSettlement {
     /**
      *   property status: active
      *
+     *   display name: 'IsReconciled'
+     */
+    readonly isReconciled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProcessedAt'
      */
     readonly processedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementAmount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settlementAmount: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementStatus'
+     *   display name: 'SettlementAmount'
      */
-    readonly settlementStatus: $PropType['string'] | undefined;
+    readonly settlementAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface YadoyaSettlement extends $ObjectTypeDefinition {
     strictProps: YadoyaSettlement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YadoyaSettlement';
-    description: 'A financial settlement record tied to a reservation, tracking affiliate commission and payment flow.';
+    description: 'A financial settlement record for a confirmed reservation, tracking affiliate commission and payment flow.';
     displayName: 'Yadoya Settlement';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,25 @@ export interface YadoyaSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      settledReservation: $ObjectMetadata.Link<YadoyaReservation, false>;
+      reservation: $ObjectMetadata.Link<YadoyaReservation, false>;
       titheRecords: $ObjectMetadata.Link<YadoyaTitheRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +220,33 @@ export interface YadoyaSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsReconciled'
+       */
+      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProcessedAt'
        */
       processedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementAmount'
+       *   display name: 'RepositoryAnchorId'
        */
-      settlementAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementStatus'
+       *   display name: 'SettlementAmount'
        */
-      settlementStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      settlementAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

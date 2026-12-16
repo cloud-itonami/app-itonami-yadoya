@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YadoyaListing } from './YadoyaListing.js';
-import type { YadoyaSettlement } from './YadoyaSettlement.js';
 import type { YadoyaBookingSession } from './YadoyaBookingSession.js';
+import type { YadoyaSettlement } from './YadoyaSettlement.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +18,35 @@ import type {
 
 export namespace YadoyaReservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkInDate'
     | 'checkOutDate'
+    | 'confirmationCode'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guestName'
-    | 'initiatorType'
+    | 'guestCount'
     | 'isConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originSession: $SingleLinkAccessor<YadoyaBookingSession>;
+    readonly bookingSession: $SingleLinkAccessor<YadoyaBookingSession>;
     readonly settlements: YadoyaSettlement.ObjectSet;
-    readonly sourceListing: $SingleLinkAccessor<YadoyaListing>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,6 +59,12 @@ export namespace YadoyaReservation {
      *   display name: 'CheckOutDate'
      */
     readonly checkOutDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfirmationCode'
+     */
+    readonly confirmationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,21 +98,27 @@ export namespace YadoyaReservation {
     /**
      *   property status: active
      *
-     *   display name: 'GuestName'
+     *   display name: 'GuestCount'
      */
-    readonly guestName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'InitiatorType'
-     */
-    readonly initiatorType: $PropType['string'] | undefined;
+    readonly guestCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'IsConfirmed'
      */
     readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +167,7 @@ export interface YadoyaReservation extends $ObjectTypeDefinition {
     strictProps: YadoyaReservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YadoyaReservation';
-    description: 'A booking record for a specific stay at a Yadoya-listed property, initiated by either a human user or an AI agent.';
+    description: 'A confirmed hotel reservation resulting from a completed booking session.';
     displayName: 'Yadoya Reservation';
     icon: {
       type: 'blueprint';
@@ -157,20 +176,25 @@ export interface YadoyaReservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originSession: $ObjectMetadata.Link<YadoyaBookingSession, false>;
+      bookingSession: $ObjectMetadata.Link<YadoyaBookingSession, false>;
       settlements: $ObjectMetadata.Link<YadoyaSettlement, true>;
-      sourceListing: $ObjectMetadata.Link<YadoyaListing, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +207,12 @@ export interface YadoyaReservation extends $ObjectTypeDefinition {
        *   display name: 'CheckOutDate'
        */
       checkOutDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfirmationCode'
+       */
+      confirmationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +246,27 @@ export interface YadoyaReservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestName'
+       *   display name: 'GuestCount'
        */
-      guestName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'InitiatorType'
-       */
-      initiatorType: $PropertyDef<'string', 'nullable', 'single'>;
+      guestCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'IsConfirmed'
        */
       isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

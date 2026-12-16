@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeYadoyaBookingSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,38 @@ export namespace closeYadoyaBookingSession {
       nullable: false;
       type: 'string';
     };
-    isAbandoned: {
-      displayName: 'IsAbandoned';
+    initiatorType: {
+      displayName: 'InitiatorType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isClosed: {
+      displayName: 'IsClosed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    languageCode: {
-      displayName: 'LanguageCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    sessionOrigin: {
-      displayName: 'SessionOrigin';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    sessionClosedAt: {
+      displayName: 'SessionClosedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    sessionStartedAt: {
+      displayName: 'SessionStartedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -80,9 +98,11 @@ export namespace closeYadoyaBookingSession {
   };
 
   /**
-   * Closes an active booking session, marking it as abandoned if no reservation was produced.
+   * Closes an active booking session, setting isClosed to true and recording the sessionClosedAt timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace closeYadoyaBookingSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAbandoned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly initiatorType: ActionParam.PrimitiveType<'string'>;
 
-    readonly languageCode: ActionParam.PrimitiveType<'string'>;
+    readonly isClosed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sessionOrigin: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionClosedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly sessionStartedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace closeYadoyaBookingSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Closes an active booking session, marking it as abandoned if no reservation was produced.
+     * Closes an active booking session, setting isClosed to true and recording the sessionClosedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeYadoyaBookingSession.Params,
@@ -124,28 +148,31 @@ export namespace closeYadoyaBookingSession {
 }
 
 /**
- * Closes an active booking session, marking it as abandoned if no reservation was produced.
+ * Closes an active booking session, setting isClosed to true and recording the sessionClosedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAbandoned]
- * @param {ActionParam.PrimitiveType<"string">} languageCode
- * @param {ActionParam.PrimitiveType<"string">} sessionOrigin
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} initiatorType
+ * @param {ActionParam.PrimitiveType<"boolean">} [isClosed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionClosedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionStartedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeYadoyaBookingSession extends ActionDefinition<closeYadoyaBookingSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeYadoyaBookingSession';
-    description: 'Closes an active booking session, marking it as abandoned if no reservation was produced.';
+    description: 'Closes an active booking session, setting isClosed to true and recording the sessionClosedAt timestamp.';
     displayName: 'Close Booking Session';
     modifiedEntities: {
       YadoyaBookingSession: {

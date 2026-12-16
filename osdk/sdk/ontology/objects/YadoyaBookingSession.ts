@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { YadoyaReservation } from './YadoyaReservation.js';
+import type { YadoyaListing } from './YadoyaListing.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace YadoyaBookingSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAbandoned'
-    | 'languageCode'
-    | 'sessionOrigin'
-    | 'startedAt'
+    | 'initiatorType'
+    | 'isClosed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionClosedAt'
+    | 'sessionStartedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly listing: $SingleLinkAccessor<YadoyaListing>;
     readonly reservations: YadoyaReservation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +78,39 @@ export namespace YadoyaBookingSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsAbandoned'
+     *   display name: 'InitiatorType'
      */
-    readonly isAbandoned: $PropType['boolean'] | undefined;
+    readonly initiatorType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LanguageCode'
+     *   display name: 'IsClosed'
      */
-    readonly languageCode: $PropType['string'] | undefined;
+    readonly isClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionOrigin'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionOrigin: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionClosedAt'
+     */
+    readonly sessionClosedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionStartedAt'
+     */
+    readonly sessionStartedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface YadoyaBookingSession extends $ObjectTypeDefinition {
     strictProps: YadoyaBookingSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YadoyaBookingSession';
-    description: 'A session record tracking an active booking flow, whether initiated via MCP protocol by an AI agent or via the web UI by a human.';
+    description: 'An ephemeral booking session initiated by either an AI Agent via MCP or a human user through the Web UI.';
     displayName: 'Yadoya Booking Session';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface YadoyaBookingSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      listing: $ObjectMetadata.Link<YadoyaListing, false>;
       reservations: $ObjectMetadata.Link<YadoyaReservation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +214,39 @@ export interface YadoyaBookingSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAbandoned'
+       *   display name: 'InitiatorType'
        */
-      isAbandoned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      initiatorType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LanguageCode'
+       *   display name: 'IsClosed'
        */
-      languageCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionOrigin'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionOrigin: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionClosedAt'
+       */
+      sessionClosedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionStartedAt'
+       */
+      sessionStartedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

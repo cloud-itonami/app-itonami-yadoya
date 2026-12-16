@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace processYadoyaSettlement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     commissionRate: {
       displayName: 'CommissionRate';
       multiplicity: false;
@@ -47,23 +53,35 @@ export namespace processYadoyaSettlement {
       nullable: false;
       type: 'string';
     };
+    isReconciled: {
+      displayName: 'IsReconciled';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     processedAt: {
       displayName: 'ProcessedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     settlementAmount: {
       displayName: 'SettlementAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
-    };
-    settlementStatus: {
-      displayName: 'SettlementStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace processYadoyaSettlement {
   };
 
   /**
-   * Transitions a settlement from pending to processed status and records the processedAt timestamp.
+   * Processes a settlement record by computing the commission amount and setting processedAt timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly commissionRate: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,11 +115,15 @@ export namespace processYadoyaSettlement {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly processedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isReconciled?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly processedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly settlementAmount: ActionParam.PrimitiveType<'double'>;
-
-    readonly settlementStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace processYadoyaSettlement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a settlement from pending to processed status and records the processedAt timestamp.
+     * Processes a settlement record by computing the commission amount and setting processedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: processYadoyaSettlement.Params,
@@ -124,28 +148,31 @@ export namespace processYadoyaSettlement {
 }
 
 /**
- * Transitions a settlement from pending to processed status and records the processedAt timestamp.
+ * Processes a settlement record by computing the commission amount and setting processedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} commissionRate
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [processedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isReconciled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} processedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} settlementAmount
- * @param {ActionParam.PrimitiveType<"string">} settlementStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface processYadoyaSettlement extends ActionDefinition<processYadoyaSettlement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'processYadoyaSettlement';
-    description: 'Transitions a settlement from pending to processed status and records the processedAt timestamp.';
+    description: 'Processes a settlement record by computing the commission amount and setting processedAt timestamp.';
     displayName: 'Process Settlement';
     modifiedEntities: {
       YadoyaSettlement: {
