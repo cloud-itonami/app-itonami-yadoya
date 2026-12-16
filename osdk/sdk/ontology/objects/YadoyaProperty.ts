@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { YadoyaListing } from './YadoyaListing.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +19,36 @@ import type {
 
 export namespace YadoyaProperty {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAcceptingReservations'
-    | 'lastInventorySync'
-    | 'locationCode'
+    | 'isicCode'
+    | 'lastSyncedAt'
+    | 'locationCountry'
+    | 'ontologyVerificationState'
     | 'propertyName'
+    | 'repositoryAnchorId'
     | 'starRating'
+    | 'totalRooms'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly listings: YadoyaListing.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +82,27 @@ export namespace YadoyaProperty {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcceptingReservations'
+     *   display name: 'IsicCode'
      */
-    readonly isAcceptingReservations: $PropType['boolean'] | undefined;
+    readonly isicCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInventorySync'
+     *   display name: 'LastSyncedAt'
      */
-    readonly lastInventorySync: $PropType['timestamp'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocationCode'
+     *   display name: 'LocationCountry'
      */
-    readonly locationCode: $PropType['string'] | undefined;
+    readonly locationCountry: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +112,21 @@ export namespace YadoyaProperty {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'StarRating'
      */
     readonly starRating: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalRooms'
+     */
+    readonly totalRooms: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +169,7 @@ export interface YadoyaProperty extends $ObjectTypeDefinition {
     strictProps: YadoyaProperty.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YadoyaProperty';
-    description: 'A hotel or accommodation facility listed on the Yadoya platform, classified under ISIC Rev.5 5540.';
+    description: 'A physical hotel or accommodation facility registered on the Yadoya platform, with ISIC classification and availability metadata.';
     displayName: 'Yadoya Property';
     icon: {
       type: 'blueprint';
@@ -146,18 +178,26 @@ export interface YadoyaProperty extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       listings: $ObjectMetadata.Link<YadoyaListing, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +231,27 @@ export interface YadoyaProperty extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcceptingReservations'
+       *   display name: 'IsicCode'
        */
-      isAcceptingReservations: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInventorySync'
+       *   display name: 'LastSyncedAt'
        */
-      lastInventorySync: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocationCode'
+       *   display name: 'LocationCountry'
        */
-      locationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      locationCountry: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +261,21 @@ export interface YadoyaProperty extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'StarRating'
        */
       starRating: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalRooms'
+       */
+      totalRooms: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

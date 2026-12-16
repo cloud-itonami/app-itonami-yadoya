@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yadoya")
   (:iri-base "https://itonami.cloud/ns/yadoya-hotel-booking#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :yadoya-hotel-booking/YadoyaProperty
     (:extends [:kotoba/Resource])
-    (:implements [:yadoya-hotel-booking/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadoya-hotel-booking/entityId)
-    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/propertyName :yadoya-hotel-booking/locationCode :yadoya-hotel-booking/starRating :yadoya-hotel-booking/isAcceptingReservations :yadoya-hotel-booking/lastInventorySync])
-    (:invariant "A property must have at least one active listing before it can appear in search results.")
-    (:meaning "Governs the lifecycle of a hotel property listing on the platform, enforcing ISIC Rev.5 5540 classification and inventory sync cadence."))
-
-  (class :yadoya-hotel-booking/YadoyaReservation
-    (:extends [:kotoba/Resource])
-    (:implements [:yadoya-hotel-booking/DomainGovernedArtifact])
-    (:primary-key :yadoya-hotel-booking/entityId)
-    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/guestName :yadoya-hotel-booking/checkInDate :yadoya-hotel-booking/checkOutDate :yadoya-hotel-booking/totalAmount :yadoya-hotel-booking/initiatorType :yadoya-hotel-booking/isConfirmed])
-    (:invariant "checkOutDate must always be strictly after checkInDate, and totalAmount must be non-negative.")
-    (:meaning "Ensures reservation records maintain temporal consistency between checkInDate and checkOutDate and that initiatorType is a valid enum."))
-
-  (class :yadoya-hotel-booking/YadoyaSettlement
-    (:extends [:kotoba/Resource])
-    (:implements [:yadoya-hotel-booking/DomainGovernedArtifact])
-    (:primary-key :yadoya-hotel-booking/entityId)
-    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/commissionRate :yadoya-hotel-booking/settlementAmount :yadoya-hotel-booking/settlementStatus :yadoya-hotel-booking/processedAt])
-    (:invariant "A settlement can only transition to 'processed' if its linked reservation isConfirmed is true.")
-    (:meaning "Models the financial settlement lifecycle from reservation confirmation through commission deduction to final payment."))
-
-  (class :yadoya-hotel-booking/YadoyaTitheRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:yadoya-hotel-booking/DomainGovernedArtifact])
-    (:primary-key :yadoya-hotel-booking/entityId)
-    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/titheAmount :yadoya-hotel-booking/tithePeriod :yadoya-hotel-booking/isReconciled :yadoya-hotel-booking/recordedAt])
-    (:invariant "A tithe record cannot be marked isReconciled unless all contributing settlements have status 'processed'.")
-    (:meaning "Tracks platform revenue attribution per billing period, ensuring tithe amounts are reconciled against settlement aggregates."))
+    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/propertyName :yadoya-hotel-booking/isicCode :yadoya-hotel-booking/locationCountry :yadoya-hotel-booking/starRating :yadoya-hotel-booking/totalRooms :yadoya-hotel-booking/lastSyncedAt])
+    (:invariant "A property must have at least one listing before any booking session can reference it.")
+    (:meaning "Aggregate root for property and its associated listings"))
 
   (class :yadoya-hotel-booking/YadoyaListing
     (:extends [:kotoba/Resource])
-    (:implements [:yadoya-hotel-booking/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadoya-hotel-booking/entityId)
-    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/roomType :yadoya-hotel-booking/nightlyRate :yadoya-hotel-booking/availableNights :yadoya-hotel-booking/isAvailable :yadoya-hotel-booking/lastPriceUpdate])
-    (:invariant "sessionOrigin must be one of 'mcp', 'web-ui', or 'xrpc', and languageCode must be a valid ISO 639-1 code.")
-    (:meaning "Establishes the origin and language context of each booking session, supporting MCP agent traceability and 16-language localization."))
+    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/listingCode :yadoya-hotel-booking/baseRate :yadoya-hotel-booking/currencyCode :yadoya-hotel-booking/isAvailable :yadoya-hotel-booking/availabilityRefreshedAt])
+    (:invariant "A booking session cannot transition to closed state if it has an active reservation without a confirmation.")
+    (:meaning "State machine governing booking session transitions"))
 
   (class :yadoya-hotel-booking/YadoyaBookingSession
     (:extends [:kotoba/Resource])
-    (:implements [:yadoya-hotel-booking/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadoya-hotel-booking/entityId)
-    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/sessionOrigin :yadoya-hotel-booking/languageCode :yadoya-hotel-booking/startedAt :yadoya-hotel-booking/isAbandoned])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A session record tracking an active booking flow, whether initiated via MCP protocol by an AI agent or via the web UI by a human."))
+    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/initiatorType :yadoya-hotel-booking/sessionStartedAt :yadoya-hotel-booking/sessionClosedAt :yadoya-hotel-booking/isClosed])
+    (:invariant "A tithe record cannot exist without a parent settlement that has been processed.")
+    (:meaning "Financial chain from reservation through settlement to tithe"))
 
-  (relation :yadoya-hotel-booking/propertyHasListings
+  (class :yadoya-hotel-booking/YadoyaReservation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yadoya-hotel-booking/entityId)
+    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/confirmationCode :yadoya-hotel-booking/checkInDate :yadoya-hotel-booking/checkOutDate :yadoya-hotel-booking/guestCount :yadoya-hotel-booking/totalAmount :yadoya-hotel-booking/isConfirmed])
+    (:invariant "A booking session cannot be created against a listing where isAvailable is false.")
+    (:meaning "Invariant guard on listing availability for booking eligibility"))
+
+  (class :yadoya-hotel-booking/YadoyaSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yadoya-hotel-booking/entityId)
+    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/settlementAmount :yadoya-hotel-booking/commissionRate :yadoya-hotel-booking/processedAt :yadoya-hotel-booking/isReconciled])
+    (:invariant "The validationDigest on a booking session must match the digest computed at confirmation time.")
+    (:meaning "Digest-based binding between validation and execution phases"))
+
+  (class :yadoya-hotel-booking/YadoyaTitheRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yadoya-hotel-booking/entityId)
+    (:required [:yadoya-hotel-booking/entityId :yadoya-hotel-booking/titheAmount :yadoya-hotel-booking/phaseNumber :yadoya-hotel-booking/reconciledAt :yadoya-hotel-booking/isReconciled])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A tithe or tithe-obligation record tracking revenue distribution per business plan phase."))
+
+  (relation :yadoya-hotel-booking/propertyHasListing
     (:from :yadoya-hotel-booking/YadoyaProperty)
     (:to :yadoya-hotel-booking/YadoyaListing)
     (:foreign-key :yadoya-hotel-booking/entityId))
 
-  (relation :yadoya-hotel-booking/listingBookedAsReservation
-    (:from :yadoya-hotel-booking/YadoyaListing)
-    (:to :yadoya-hotel-booking/YadoyaReservation)
-    (:foreign-key :yadoya-hotel-booking/entityId))
-
-  (relation :yadoya-hotel-booking/reservationSettledBy
-    (:from :yadoya-hotel-booking/YadoyaReservation)
-    (:to :yadoya-hotel-booking/YadoyaSettlement)
-    (:foreign-key :yadoya-hotel-booking/entityId))
-
-  (relation :yadoya-hotel-booking/settlementContributesToTithe
-    (:from :yadoya-hotel-booking/YadoyaSettlement)
-    (:to :yadoya-hotel-booking/YadoyaTitheRecord)
-    (:foreign-key :yadoya-hotel-booking/entityId))
-
-  (relation :yadoya-hotel-booking/sessionProducedReservation
+  (relation :yadoya-hotel-booking/bookingSessionCreatedReservation
     (:from :yadoya-hotel-booking/YadoyaBookingSession)
     (:to :yadoya-hotel-booking/YadoyaReservation)
     (:foreign-key :yadoya-hotel-booking/entityId))
 
-  (action :yadoya-hotel-booking/confirm-yadoya-reservation
-    (:target :yadoya-hotel-booking/YadoyaReservation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a reservation as confirmed, triggering downstream settlement processing."))
+  (relation :yadoya-hotel-booking/reservationHasSettlement
+    (:from :yadoya-hotel-booking/YadoyaReservation)
+    (:to :yadoya-hotel-booking/YadoyaSettlement)
+    (:foreign-key :yadoya-hotel-booking/entityId))
 
-  (action :yadoya-hotel-booking/process-yadoya-settlement
-    (:target :yadoya-hotel-booking/YadoyaSettlement)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Transitions a settlement from pending to processed status and records the processedAt timestamp."))
+  (relation :yadoya-hotel-booking/settlementGeneratesTithe
+    (:from :yadoya-hotel-booking/YadoyaSettlement)
+    (:to :yadoya-hotel-booking/YadoyaTitheRecord)
+    (:foreign-key :yadoya-hotel-booking/entityId))
 
-  (action :yadoya-hotel-booking/reconcile-yadoya-tithe
-    (:target :yadoya-hotel-booking/YadoyaTitheRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a tithe record as reconciled against platform revenue for the given billing period."))
+  (relation :yadoya-hotel-booking/listingBookedInSession
+    (:from :yadoya-hotel-booking/YadoyaListing)
+    (:to :yadoya-hotel-booking/YadoyaBookingSession)
+    (:foreign-key :yadoya-hotel-booking/entityId))
 
-  (action :yadoya-hotel-booking/refresh-yadoya-listing-availability
-    (:target :yadoya-hotel-booking/YadoyaListing)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Updates availableNights and isAvailable for a listing based on current inventory sync."))
+  (cross-relation :yadoya-hotel-booking/yadoyaHotelBookingToRepositoryAnchor
+    (:from :yadoya-hotel-booking/YadoyaProperty)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yadoya-hotel-booking/repositoryAnchorId))
+
+  (cross-relation :yadoya-hotel-booking/yadoyaHotelBookingToCanonicalParent
+    (:from :yadoya-hotel-booking/YadoyaProperty)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yadoya-hotel-booking/canonicalTargetId))
 
   (action :yadoya-hotel-booking/close-yadoya-booking-session
     (:target :yadoya-hotel-booking/YadoyaBookingSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Closes an active booking session, marking it as abandoned if no reservation was produced."))
+    (:meaning "Closes an active booking session, setting isClosed to true and recording the sessionClosedAt timestamp."))
+
+  (action :yadoya-hotel-booking/confirm-yadoya-reservation
+    (:target :yadoya-hotel-booking/YadoyaReservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a reservation as confirmed by the hotel, setting isConfirmed to true and assigning the confirmationCode."))
+
+  (action :yadoya-hotel-booking/process-yadoya-settlement
+    (:target :yadoya-hotel-booking/YadoyaSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Processes a settlement record by computing the commission amount and setting processedAt timestamp."))
+
+  (action :yadoya-hotel-booking/reconcile-yadoya-tithe
+    (:target :yadoya-hotel-booking/YadoyaTitheRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reconciles a tithe record against the associated settlement, marking it as reconciled."))
+
+  (action :yadoya-hotel-booking/refresh-yadoya-listing-availability
+    (:target :yadoya-hotel-booking/YadoyaListing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Refreshes the availability status of a listing from the external hotel inventory source and updates availabilityRefreshedAt."))
 
 )

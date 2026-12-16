@@ -2,7 +2,7 @@
   "actionTypes": {
     "close-yadoya-booking-session": {
       "apiName": "close-yadoya-booking-session",
-      "description": "Closes an active booking session, marking it as abandoned if no reservation was produced.",
+      "description": "Closes an active booking session, setting isClosed to true and recording the sessionClosedAt timestamp.",
       "displayName": "Close Booking Session",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,39 +109,57 @@
             }
           }
         },
-        "isAbandoned": {
+        "initiatorType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InitiatorType",
+          "required": true,
+          "typeClasses": []
+        },
+        "isClosed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAbandoned",
+          "displayName": "IsClosed",
           "required": false,
           "typeClasses": []
         },
-        "languageCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LanguageCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "sessionOrigin": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionOrigin",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "startedAt": {
+        "sessionClosedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "SessionClosedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionStartedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SessionStartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "confirm-yadoya-reservation": {
       "apiName": "confirm-yadoya-reservation",
-      "description": "Marks a reservation as confirmed, triggering downstream settlement processing.",
+      "description": "Marks a reservation as confirmed by the hotel, setting isConfirmed to true and assigning the confirmationCode.",
       "displayName": "Confirm Reservation",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "checkInDate": {
           "dataType": {
             "type": "timestamp"
@@ -184,6 +220,15 @@
           },
           "description": "",
           "displayName": "CheckOutDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "confirmationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConfirmationCode",
           "required": true,
           "typeClasses": []
         },
@@ -276,21 +321,12 @@
             }
           }
         },
-        "guestName": {
+        "guestCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "GuestName",
-          "required": true,
-          "typeClasses": []
-        },
-        "initiatorType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InitiatorType",
+          "displayName": "GuestCount",
           "required": false,
           "typeClasses": []
         },
@@ -300,6 +336,24 @@
           },
           "description": "",
           "displayName": "IsConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "process-yadoya-settlement": {
       "apiName": "process-yadoya-settlement",
-      "description": "Transitions a settlement from pending to processed status and records the processedAt timestamp.",
+      "description": "Processes a settlement record by computing the commission amount and setting processedAt timestamp.",
       "displayName": "Process Settlement",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commissionRate": {
           "dataType": {
             "type": "double"
@@ -443,12 +506,39 @@
             }
           }
         },
+        "isReconciled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsReconciled",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "processedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ProcessedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -458,15 +548,6 @@
           },
           "description": "",
           "displayName": "SettlementAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "settlementStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SettlementStatus",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +575,7 @@
     },
     "reconcile-yadoya-tithe": {
       "apiName": "reconcile-yadoya-tithe",
-      "description": "Marks a tithe record as reconciled against platform revenue for the given billing period.",
+      "description": "Reconciles a tithe record against the associated settlement, marking it as reconciled.",
       "displayName": "Reconcile Tithe",
       "operations": [
         {
@@ -503,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -598,15 +688,42 @@
           },
           "description": "",
           "displayName": "IsReconciled",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "phaseNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PhaseNumber",
           "required": true,
           "typeClasses": []
         },
-        "recordedAt": {
+        "reconciledAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RecordedAt",
+          "displayName": "ReconciledAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -616,15 +733,6 @@
           },
           "description": "",
           "displayName": "TitheAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "tithePeriod": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TithePeriod",
           "required": true,
           "typeClasses": []
         },
@@ -652,7 +760,7 @@
     },
     "refresh-yadoya-listing-availability": {
       "apiName": "refresh-yadoya-listing-availability",
-      "description": "Updates availableNights and isAvailable for a listing based on current inventory sync.",
+      "description": "Refreshes the availability status of a listing from the external hotel inventory source and updates availabilityRefreshedAt.",
       "displayName": "Refresh Listing Availability",
       "operations": [
         {
@@ -661,13 +769,31 @@
         }
       ],
       "parameters": {
-        "availableNights": {
+        "availabilityRefreshedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AvailableNights",
+          "displayName": "AvailabilityRefreshedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "baseRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BaseRate",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -676,6 +802,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currencyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencyCode",
           "required": true,
           "typeClasses": []
         },
@@ -768,31 +903,31 @@
           "required": false,
           "typeClasses": []
         },
-        "lastPriceUpdate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastPriceUpdate",
-          "required": false,
-          "typeClasses": []
-        },
-        "nightlyRate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NightlyRate",
-          "required": true,
-          "typeClasses": []
-        },
-        "roomType": {
+        "listingCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoomType",
+          "displayName": "ListingCode",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -820,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yadoya under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "YadoyaBookingSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -942,8 +1069,17 @@
           "apiName": "reservations",
           "cardinality": "MANY",
           "displayName": "reservations",
-          "linkTypeRid": "ri.YadoyaBookingSession.session-produced-reservation.YadoyaReservation",
+          "linkTypeRid": "ri.YadoyaBookingSession.booking-session-created-reservation.YadoyaReservation",
           "objectTypeApiName": "YadoyaReservation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "listing",
+          "cardinality": "ONE",
+          "displayName": "listing",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.YadoyaListing.listing-booked-in-session.YadoyaBookingSession",
+          "objectTypeApiName": "YadoyaListing",
           "status": "ACTIVE"
         }
       ],
@@ -951,7 +1087,7 @@
         "aliases": [],
         "apiName": "YadoyaBookingSession",
         "datasources": [],
-        "description": "A session record tracking an active booking flow, whether initiated via MCP protocol by an AI agent or via the web UI by a human.",
+        "description": "An ephemeral booking session initiated by either an AI Agent via MCP or a human user through the Web UI.",
         "displayName": "Yadoya Booking Session",
         "icon": {
           "color": "#2D72D2",
@@ -961,6 +1097,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YadoyaBookingSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1021,48 +1169,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAbandoned": {
+          "initiatorType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InitiatorType",
+            "rid": "ri.YadoyaBookingSession.initiatorType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isClosed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAbandoned",
-            "rid": "ri.YadoyaBookingSession.isAbandoned",
+            "displayName": "IsClosed",
+            "rid": "ri.YadoyaBookingSession.isClosed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "languageCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LanguageCode",
-            "rid": "ri.YadoyaBookingSession.languageCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YadoyaBookingSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionOrigin": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionOrigin",
-            "rid": "ri.YadoyaBookingSession.sessionOrigin",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YadoyaBookingSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "sessionClosedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.YadoyaBookingSession.startedAt",
+            "displayName": "SessionClosedAt",
+            "rid": "ri.YadoyaBookingSession.sessionClosedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStartedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SessionStartedAt",
+            "rid": "ri.YadoyaBookingSession.sessionStartedAt",
             "status": {
               "type": "active"
             },
@@ -1103,7 +1275,7 @@
     "YadoyaListing": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1112,20 +1284,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentProperty",
+          "apiName": "propertyRef",
           "cardinality": "ONE",
-          "displayName": "parentProperty",
+          "displayName": "propertyRef",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YadoyaProperty.property-has-listings.YadoyaListing",
+          "linkTypeRid": "ri.YadoyaProperty.property-has-listing.YadoyaListing",
           "objectTypeApiName": "YadoyaProperty",
           "status": "ACTIVE"
         },
         {
-          "apiName": "reservations",
+          "apiName": "bookingSessions",
           "cardinality": "MANY",
-          "displayName": "reservations",
-          "linkTypeRid": "ri.YadoyaListing.listing-booked-as-reservation.YadoyaReservation",
-          "objectTypeApiName": "YadoyaReservation",
+          "displayName": "bookingSessions",
+          "linkTypeRid": "ri.YadoyaListing.listing-booked-in-session.YadoyaBookingSession",
+          "objectTypeApiName": "YadoyaBookingSession",
           "status": "ACTIVE"
         }
       ],
@@ -1133,7 +1305,7 @@
         "aliases": [],
         "apiName": "YadoyaListing",
         "datasources": [],
-        "description": "A search listing entry representing an individual room or rate plan available under a property, per listing.ts.",
+        "description": "A bookable room-rate combination for a property, representing a specific date range and pricing tier.",
         "displayName": "Yadoya Listing",
         "icon": {
           "color": "#2D72D2",
@@ -1143,12 +1315,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "availableNights": {
+          "availabilityRefreshedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "AvailableNights",
-            "rid": "ri.YadoyaListing.availableNights",
+            "displayName": "AvailabilityRefreshedAt",
+            "rid": "ri.YadoyaListing.availabilityRefreshedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "baseRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BaseRate",
+            "rid": "ri.YadoyaListing.baseRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YadoyaListing.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1161,6 +1357,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.YadoyaListing.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currencyCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrencyCode",
+            "rid": "ri.YadoyaListing.currencyCode",
             "status": {
               "type": "active"
             },
@@ -1227,36 +1435,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastPriceUpdate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastPriceUpdate",
-            "rid": "ri.YadoyaListing.lastPriceUpdate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "nightlyRate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "NightlyRate",
-            "rid": "ri.YadoyaListing.nightlyRate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "roomType": {
+          "listingCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoomType",
-            "rid": "ri.YadoyaListing.roomType",
+            "displayName": "ListingCode",
+            "rid": "ri.YadoyaListing.listingCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YadoyaListing.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YadoyaListing.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1297,7 +1505,7 @@
     "YadoyaProperty": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,8 +1517,26 @@
           "apiName": "listings",
           "cardinality": "MANY",
           "displayName": "listings",
-          "linkTypeRid": "ri.YadoyaProperty.property-has-listings.YadoyaListing",
+          "linkTypeRid": "ri.YadoyaProperty.property-has-listing.YadoyaListing",
           "objectTypeApiName": "YadoyaListing",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yadoya-hotel-booking-to-repository-anchor.YadoyaProperty",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yadoya-hotel-booking-to-canonical-parent.YadoyaProperty",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1318,7 +1544,7 @@
         "aliases": [],
         "apiName": "YadoyaProperty",
         "datasources": [],
-        "description": "A hotel or accommodation facility listed on the Yadoya platform, classified under ISIC Rev.5 5540.",
+        "description": "A physical hotel or accommodation facility registered on the Yadoya platform, with ISIC classification and availability metadata.",
         "displayName": "Yadoya Property",
         "icon": {
           "color": "#2D72D2",
@@ -1328,6 +1554,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YadoyaProperty.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1388,36 +1626,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcceptingReservations": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAcceptingReservations",
-            "rid": "ri.YadoyaProperty.isAcceptingReservations",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastInventorySync": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastInventorySync",
-            "rid": "ri.YadoyaProperty.lastInventorySync",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "locationCode": {
+          "isicCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LocationCode",
-            "rid": "ri.YadoyaProperty.locationCode",
+            "displayName": "IsicCode",
+            "rid": "ri.YadoyaProperty.isicCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSyncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSyncedAt",
+            "rid": "ri.YadoyaProperty.lastSyncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "locationCountry": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LocationCountry",
+            "rid": "ri.YadoyaProperty.locationCountry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YadoyaProperty.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1436,12 +1686,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YadoyaProperty.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "starRating": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "StarRating",
             "rid": "ri.YadoyaProperty.starRating",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalRooms": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalRooms",
+            "rid": "ri.YadoyaProperty.totalRooms",
             "status": {
               "type": "active"
             },
@@ -1482,7 +1756,7 @@
     "YadoyaReservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1491,29 +1765,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceListing",
+          "apiName": "bookingSession",
           "cardinality": "ONE",
-          "displayName": "sourceListing",
+          "displayName": "bookingSession",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YadoyaListing.listing-booked-as-reservation.YadoyaReservation",
-          "objectTypeApiName": "YadoyaListing",
+          "linkTypeRid": "ri.YadoyaBookingSession.booking-session-created-reservation.YadoyaReservation",
+          "objectTypeApiName": "YadoyaBookingSession",
           "status": "ACTIVE"
         },
         {
           "apiName": "settlements",
           "cardinality": "MANY",
           "displayName": "settlements",
-          "linkTypeRid": "ri.YadoyaReservation.reservation-settled-by.YadoyaSettlement",
+          "linkTypeRid": "ri.YadoyaReservation.reservation-has-settlement.YadoyaSettlement",
           "objectTypeApiName": "YadoyaSettlement",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "originSession",
-          "cardinality": "ONE",
-          "displayName": "originSession",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YadoyaBookingSession.session-produced-reservation.YadoyaReservation",
-          "objectTypeApiName": "YadoyaBookingSession",
           "status": "ACTIVE"
         }
       ],
@@ -1521,7 +1786,7 @@
         "aliases": [],
         "apiName": "YadoyaReservation",
         "datasources": [],
-        "description": "A booking record for a specific stay at a Yadoya-listed property, initiated by either a human user or an AI agent.",
+        "description": "A confirmed hotel reservation resulting from a completed booking session.",
         "displayName": "Yadoya Reservation",
         "icon": {
           "color": "#2D72D2",
@@ -1531,6 +1796,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YadoyaReservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "checkInDate": {
             "dataType": {
               "type": "timestamp"
@@ -1549,6 +1826,18 @@
             },
             "displayName": "CheckOutDate",
             "rid": "ri.YadoyaReservation.checkOutDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confirmationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConfirmationCode",
+            "rid": "ri.YadoyaReservation.confirmationCode",
             "status": {
               "type": "active"
             },
@@ -1615,24 +1904,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "guestName": {
+          "guestCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "GuestName",
-            "rid": "ri.YadoyaReservation.guestName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "initiatorType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InitiatorType",
-            "rid": "ri.YadoyaReservation.initiatorType",
+            "displayName": "GuestCount",
+            "rid": "ri.YadoyaReservation.guestCount",
             "status": {
               "type": "active"
             },
@@ -1645,6 +1922,30 @@
             },
             "displayName": "IsConfirmed",
             "rid": "ri.YadoyaReservation.isConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YadoyaReservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YadoyaReservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1697,7 +1998,7 @@
     "YadoyaSettlement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1706,11 +2007,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "settledReservation",
+          "apiName": "reservation",
           "cardinality": "ONE",
-          "displayName": "settledReservation",
+          "displayName": "reservation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YadoyaReservation.reservation-settled-by.YadoyaSettlement",
+          "linkTypeRid": "ri.YadoyaReservation.reservation-has-settlement.YadoyaSettlement",
           "objectTypeApiName": "YadoyaReservation",
           "status": "ACTIVE"
         },
@@ -1718,7 +2019,7 @@
           "apiName": "titheRecords",
           "cardinality": "MANY",
           "displayName": "titheRecords",
-          "linkTypeRid": "ri.YadoyaSettlement.settlement-contributes-to-tithe.YadoyaTitheRecord",
+          "linkTypeRid": "ri.YadoyaSettlement.settlement-generates-tithe.YadoyaTitheRecord",
           "objectTypeApiName": "YadoyaTitheRecord",
           "status": "ACTIVE"
         }
@@ -1727,7 +2028,7 @@
         "aliases": [],
         "apiName": "YadoyaSettlement",
         "datasources": [],
-        "description": "A financial settlement record tied to a reservation, tracking affiliate commission and payment flow.",
+        "description": "A financial settlement record for a confirmed reservation, tracking affiliate commission and payment flow.",
         "displayName": "Yadoya Settlement",
         "icon": {
           "color": "#2D72D2",
@@ -1737,6 +2038,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YadoyaSettlement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commissionRate": {
             "dataType": {
               "type": "double"
@@ -1809,6 +2122,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isReconciled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsReconciled",
+            "rid": "ri.YadoyaSettlement.isReconciled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YadoyaSettlement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "processedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1821,24 +2158,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "settlementAmount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SettlementAmount",
-            "rid": "ri.YadoyaSettlement.settlementAmount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YadoyaSettlement.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "settlementStatus": {
+          "settlementAmount": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "SettlementStatus",
-            "rid": "ri.YadoyaSettlement.settlementStatus",
+            "displayName": "SettlementAmount",
+            "rid": "ri.YadoyaSettlement.settlementAmount",
             "status": {
               "type": "active"
             },
@@ -1879,7 +2216,7 @@
     "YadoyaTitheRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1888,11 +2225,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "contributingSettlement",
+          "apiName": "settlement",
           "cardinality": "ONE",
-          "displayName": "contributingSettlement",
+          "displayName": "settlement",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YadoyaSettlement.settlement-contributes-to-tithe.YadoyaTitheRecord",
+          "linkTypeRid": "ri.YadoyaSettlement.settlement-generates-tithe.YadoyaTitheRecord",
           "objectTypeApiName": "YadoyaSettlement",
           "status": "ACTIVE"
         }
@@ -1901,7 +2238,7 @@
         "aliases": [],
         "apiName": "YadoyaTitheRecord",
         "datasources": [],
-        "description": "A tithe tracking entry recording platform revenue attribution per booking cycle, per the tithe.ts domain module.",
+        "description": "A tithe or tithe-obligation record tracking revenue distribution per business plan phase.",
         "displayName": "Yadoya Tithe Record",
         "icon": {
           "color": "#2D72D2",
@@ -1911,6 +2248,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YadoyaTitheRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1983,12 +2332,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YadoyaTitheRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "phaseNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PhaseNumber",
+            "rid": "ri.YadoyaTitheRecord.phaseNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reconciledAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.YadoyaTitheRecord.recordedAt",
+            "displayName": "ReconciledAt",
+            "rid": "ri.YadoyaTitheRecord.reconciledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YadoyaTitheRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2001,18 +2386,6 @@
             },
             "displayName": "TitheAmount",
             "rid": "ri.YadoyaTitheRecord.titheAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tithePeriod": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TithePeriod",
-            "rid": "ri.YadoyaTitheRecord.tithePeriod",
             "status": {
               "type": "active"
             },
@@ -2049,54 +2422,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yadoyaHotelBookingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yadoyaHotelBookingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yadoya-hotel-booking-to-repository-anchor.YadoyaProperty",
+          "objectTypeApiName": "YadoyaProperty",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yadoyaHotelBookingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yadoyaHotelBookingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yadoya-hotel-booking-to-canonical-parent.YadoyaProperty",
+          "objectTypeApiName": "YadoyaProperty",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYadoya",
-    "description": "Autonomous hotel search and reservation platform ontology covering property listings, guest reservations, settlement flows, and AI-agent booking tithe tracking.",
+    "description": "Autonomous hotel search and reservation platform ontology covering property listings, booking sessions, reservations, settlements, and tithe reconciliation for AI Agent and human-driven booking workfl",
     "displayName": "Yadoya Hotel Booking Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yadoya-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

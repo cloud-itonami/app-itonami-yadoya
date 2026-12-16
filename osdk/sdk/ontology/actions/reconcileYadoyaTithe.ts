@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reconcileYadoyaTithe {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,26 +50,38 @@ export namespace reconcileYadoyaTithe {
     isReconciled: {
       displayName: 'IsReconciled';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    recordedAt: {
-      displayName: 'RecordedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    phaseNumber: {
+      displayName: 'PhaseNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    reconciledAt: {
+      displayName: 'ReconciledAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     titheAmount: {
       displayName: 'TitheAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
-    };
-    tithePeriod: {
-      displayName: 'TithePeriod';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace reconcileYadoyaTithe {
   };
 
   /**
-   * Marks a tithe record as reconciled against platform revenue for the given billing period.
+   * Reconciles a tithe record against the associated settlement, marking it as reconciled.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace reconcileYadoyaTithe {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReconciled: ActionParam.PrimitiveType<'boolean'>;
+    readonly isReconciled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly phaseNumber: ActionParam.PrimitiveType<'integer'>;
+
+    readonly reconciledAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly titheAmount: ActionParam.PrimitiveType<'double'>;
-
-    readonly tithePeriod: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace reconcileYadoyaTithe {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a tithe record as reconciled against platform revenue for the given billing period.
+     * Reconciles a tithe record against the associated settlement, marking it as reconciled.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reconcileYadoyaTithe.Params,
@@ -124,28 +148,31 @@ export namespace reconcileYadoyaTithe {
 }
 
 /**
- * Marks a tithe record as reconciled against platform revenue for the given billing period.
+ * Reconciles a tithe record against the associated settlement, marking it as reconciled.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isReconciled
- * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isReconciled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} phaseNumber
+ * @param {ActionParam.PrimitiveType<"timestamp">} reconciledAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} titheAmount
- * @param {ActionParam.PrimitiveType<"string">} tithePeriod
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reconcileYadoyaTithe extends ActionDefinition<reconcileYadoyaTithe.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reconcileYadoyaTithe';
-    description: 'Marks a tithe record as reconciled against platform revenue for the given billing period.';
+    description: 'Reconciles a tithe record against the associated settlement, marking it as reconciled.';
     displayName: 'Reconcile Tithe';
     modifiedEntities: {
       YadoyaTitheRecord: {

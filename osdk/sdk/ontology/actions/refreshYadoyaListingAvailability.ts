@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace refreshYadoyaListingAvailability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    availableNights: {
-      displayName: 'AvailableNights';
+    availabilityRefreshedAt: {
+      displayName: 'AvailabilityRefreshedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    baseRate: {
+      displayName: 'BaseRate';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    currencyCode: {
+      displayName: 'CurrencyCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,22 +71,22 @@ export namespace refreshYadoyaListingAvailability {
       nullable: true;
       type: 'boolean';
     };
-    lastPriceUpdate: {
-      displayName: 'LastPriceUpdate';
+    listingCode: {
+      displayName: 'ListingCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    nightlyRate: {
-      displayName: 'NightlyRate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    roomType: {
-      displayName: 'RoomType';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,18 @@ export namespace refreshYadoyaListingAvailability {
   };
 
   /**
-   * Updates availableNights and isAvailable for a listing based on current inventory sync.
+   * Refreshes the availability status of a listing from the external hotel inventory source and updates availabilityRefreshedAt.
    */
   export interface Params {
-    readonly availableNights: ActionParam.PrimitiveType<'integer'>;
+    readonly availabilityRefreshedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly baseRate: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly currencyCode: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +127,11 @@ export namespace refreshYadoyaListingAvailability {
 
     readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastPriceUpdate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly listingCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly nightlyRate: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly roomType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace refreshYadoyaListingAvailability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates availableNights and isAvailable for a listing based on current inventory sync.
+     * Refreshes the availability status of a listing from the external hotel inventory source and updates availabilityRefreshedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshYadoyaListingAvailability.Params,
@@ -132,29 +156,32 @@ export namespace refreshYadoyaListingAvailability {
 }
 
 /**
- * Updates availableNights and isAvailable for a listing based on current inventory sync.
+ * Refreshes the availability status of a listing from the external hotel inventory source and updates availabilityRefreshedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} availableNights
+ * @param {ActionParam.PrimitiveType<"timestamp">} [availabilityRefreshedAt]
+ * @param {ActionParam.PrimitiveType<"double">} baseRate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} currencyCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastPriceUpdate]
- * @param {ActionParam.PrimitiveType<"double">} nightlyRate
- * @param {ActionParam.PrimitiveType<"string">} roomType
+ * @param {ActionParam.PrimitiveType<"string">} listingCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface refreshYadoyaListingAvailability extends ActionDefinition<refreshYadoyaListingAvailability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshYadoyaListingAvailability';
-    description: 'Updates availableNights and isAvailable for a listing based on current inventory sync.';
+    description: 'Refreshes the availability status of a listing from the external hotel inventory source and updates availabilityRefreshedAt.';
     displayName: 'Refresh Listing Availability';
     modifiedEntities: {
       YadoyaListing: {

@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yadoya-v1",
   "ontologyApiName": "cloudItonamiAppItonamiYadoya",
-  "ontologySha256": "d10459bb9e38108861e0f327d1ed4cf59223c1d1418efce6ea7428f01f35741c",
-  "ontologyMetadataSha256": "78147a67c07ae1c367fa1361c27649f3d6eb159378b5b534f4e6b58b04f2d3a9",
-  "sdkTreeSha256": "99e64ed509098e48952241fc0a6bdd36ba14569b978b22c53541913ecd879e08",
-  "fileCount": 19,
+  "ontologySha256": "535be249077261bb3b43b9e03758192ff2de1272f06fa4170a3b6a20c78e13f5",
+  "ontologyMetadataSha256": "9bfcf33cb7f5c41b62256ec22edab72f9322e1d64b0fb0905274dcdacace9f6c",
+  "sdkTreeSha256": "40bd20ccd00aa923256f0b82a747a5f996734f5a79c8e696f9bd91f358f57095",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "036f53daca432287236d3189744d368f4f0be34bad9a2fac230f12f2606dd9be"
+      "sha256": "75448225a7cfaca1db0bbed91c3d9015a88f7e8db3dfc8a7a0cc586b77a464b8"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/closeYadoyaBookingSession.ts",
-      "sha256": "c52311735c5afd1222cf1710988516518c15e632d16b194f680310fd3c140703"
+      "sha256": "5059ecb2208549ae0c3ceaabe0d044b7796660c8c0b473cc3a1854e02c636bd1"
     },
     {
       "path": "sdk/ontology/actions/confirmYadoyaReservation.ts",
-      "sha256": "cae33a5c73007c122caaac4742e5d627e7065ccf56e0c3777f5ecb52bbf0dd8b"
+      "sha256": "d13a49f9efb6b7498ca6f0a582f8973bc243cd6fed3aa5274994b87d16a53d57"
     },
     {
       "path": "sdk/ontology/actions/processYadoyaSettlement.ts",
-      "sha256": "9efe6d6104d4054a4ba0c23e4b16c27f1d0e47398dc81e1f7c85942168e0afcf"
+      "sha256": "850b81a6fae8ad562d278cb4e0c528ba4e96a31d900a8b994b4864b50dc831c5"
     },
     {
       "path": "sdk/ontology/actions/reconcileYadoyaTithe.ts",
-      "sha256": "0ab5af7c1a5dd112a806f9d29c55247f4378f2c3d41bc65aaf4afb55884233bc"
+      "sha256": "5909c945c4d65abaf662c6cea64e7a1ae15141aeb8e601c812547d546d5c235e"
     },
     {
       "path": "sdk/ontology/actions/refreshYadoyaListingAvailability.ts",
-      "sha256": "849511754498155a4f27404309666f5dc0ea8ac98977bee5d05db7795a89db5c"
+      "sha256": "f411b1d39a630b38561659a49d3e71c26dddd1f361144f1e91c89a7d9e523a00"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "5ac2a99ebaf3ecb043e7c11f60e951781434ed90818448c65fd19bdbe1219072"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "76e4af35ff35c3516573a767eecee8e8861af5a3d198a4ca1dab008d042b9efe"
+      "sha256": "c75dd25e97ad59cd5897133ff72abc767a712889922b47e14a3b14267362cdc9"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "1db8d67a02a8999a1f3fdd476709636228239f0dee4d7213f9aa1265089b1ea1"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "8bea4ca170b9b2187d2d9b33fdd662f1c3ec630b5fc9664f9e2e5207ca98e2ad"
     },
     {
       "path": "sdk/ontology/objects/YadoyaBookingSession.ts",
-      "sha256": "8f82658d38f8a92d5019beb60d3ac7a78e5067f9addf49e1ade458d00df346ba"
+      "sha256": "fb4741cb159bf05c12bdf9e11f27dec024a75f101bf59a064f56b5f552918b5d"
     },
     {
       "path": "sdk/ontology/objects/YadoyaListing.ts",
-      "sha256": "0e587c2452f3b9360e972311c5ee8ca21789a165a64e2ea2777c972dd8be1aee"
+      "sha256": "3f8ace5118f3fb63db9b5cb44b20d18936dc90845de54d993402ee7188695f09"
     },
     {
       "path": "sdk/ontology/objects/YadoyaProperty.ts",
-      "sha256": "815102fd4540121c4f5ae9eed8244b5b7760032c0b482e0a778057138810c484"
+      "sha256": "9ec0ae03823e7fd7bed323291ca6732bed808604ffc03c70678fdc5ff37f56f2"
     },
     {
       "path": "sdk/ontology/objects/YadoyaReservation.ts",
-      "sha256": "359ddfb3fcb1765dfd3dba00e7ffdbd171bb8fbc5fa6e5991986c81a74ce3c66"
+      "sha256": "0526a424ec1aa8ed1ea0b4515c82f96e0f29de9552453555dd2877d493bec0d8"
     },
     {
       "path": "sdk/ontology/objects/YadoyaSettlement.ts",
-      "sha256": "362e347b2a971d14d28b1109e58862b1fa27ea3ac5221899198225a153d148e0"
+      "sha256": "54dbb6a728f26e8148ad3170adb700f7945e4f03b6841c1d359753d2769d0969"
     },
     {
       "path": "sdk/ontology/objects/YadoyaTitheRecord.ts",
-      "sha256": "00dd480f3e71428a4ed2df87a327ef273ecfc70ff3abfcff485486291b0dde4a"
+      "sha256": "308fa4cad4ec854ee7293550ae53c400047dfac64443b940aec727e5537b99ed"
     },
     {
       "path": "sdk/ontology/queries.ts",

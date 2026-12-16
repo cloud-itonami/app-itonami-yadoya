@@ -17,23 +17,32 @@ import type {
 
 export namespace YadoyaTitheRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReconciled'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'phaseNumber'
+    | 'reconciledAt'
+    | 'repositoryAnchorId'
     | 'titheAmount'
-    | 'tithePeriod'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributingSettlement: $SingleLinkAccessor<YadoyaSettlement>;
+    readonly settlement: $SingleLinkAccessor<YadoyaSettlement>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace YadoyaTitheRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PhaseNumber'
+     */
+    readonly phaseNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReconciledAt'
+     */
+    readonly reconciledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TitheAmount'
      */
     readonly titheAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TithePeriod'
-     */
-    readonly tithePeriod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface YadoyaTitheRecord extends $ObjectTypeDefinition {
     strictProps: YadoyaTitheRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YadoyaTitheRecord';
-    description: 'A tithe tracking entry recording platform revenue attribution per booking cycle, per the tithe.ts domain module.';
+    description: 'A tithe or tithe-obligation record tracking revenue distribution per business plan phase.';
     displayName: 'Yadoya Tithe Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface YadoyaTitheRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingSettlement: $ObjectMetadata.Link<YadoyaSettlement, false>;
+      settlement: $ObjectMetadata.Link<YadoyaSettlement, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface YadoyaTitheRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PhaseNumber'
+       */
+      phaseNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReconciledAt'
+       */
+      reconciledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TitheAmount'
        */
       titheAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TithePeriod'
-       */
-      tithePeriod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

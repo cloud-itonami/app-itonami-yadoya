@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { YadoyaProperty } from './YadoyaProperty.js';
-import type { YadoyaReservation } from './YadoyaReservation.js';
+import type { YadoyaBookingSession } from './YadoyaBookingSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +18,58 @@ import type {
 
 export namespace YadoyaListing {
   export type PropertyKeys =
-    | 'availableNights'
+    | 'availabilityRefreshedAt'
+    | 'baseRate'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currencyCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAvailable'
-    | 'lastPriceUpdate'
-    | 'nightlyRate'
-    | 'roomType'
+    | 'listingCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentProperty: $SingleLinkAccessor<YadoyaProperty>;
-    readonly reservations: YadoyaReservation.ObjectSet;
+    readonly bookingSessions: YadoyaBookingSession.ObjectSet;
+    readonly propertyRef: $SingleLinkAccessor<YadoyaProperty>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AvailableNights'
+     *   display name: 'AvailabilityRefreshedAt'
      */
-    readonly availableNights: $PropType['integer'] | undefined;
+    readonly availabilityRefreshedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BaseRate'
+     */
+    readonly baseRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrencyCode'
+     */
+    readonly currencyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +103,21 @@ export namespace YadoyaListing {
     /**
      *   property status: active
      *
-     *   display name: 'LastPriceUpdate'
+     *   display name: 'ListingCode'
      */
-    readonly lastPriceUpdate: $PropType['timestamp'] | undefined;
+    readonly listingCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NightlyRate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nightlyRate: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoomType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly roomType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface YadoyaListing extends $ObjectTypeDefinition {
     strictProps: YadoyaListing.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YadoyaListing';
-    description: 'A search listing entry representing an individual room or rate plan available under a property, per listing.ts.';
+    description: 'A bookable room-rate combination for a property, representing a specific date range and pricing tier.';
     displayName: 'Yadoya Listing';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface YadoyaListing extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProperty: $ObjectMetadata.Link<YadoyaProperty, false>;
-      reservations: $ObjectMetadata.Link<YadoyaReservation, true>;
+      bookingSessions: $ObjectMetadata.Link<YadoyaBookingSession, true>;
+      propertyRef: $ObjectMetadata.Link<YadoyaProperty, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,33 @@ export interface YadoyaListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AvailableNights'
+       *   display name: 'AvailabilityRefreshedAt'
        */
-      availableNights: $PropertyDef<'integer', 'nullable', 'single'>;
+      availabilityRefreshedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BaseRate'
+       */
+      baseRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrencyCode'
+       */
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +245,21 @@ export interface YadoyaListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastPriceUpdate'
+       *   display name: 'ListingCode'
        */
-      lastPriceUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      listingCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NightlyRate'
+       *   display name: 'OntologyVerificationState'
        */
-      nightlyRate: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoomType'
+       *   display name: 'RepositoryAnchorId'
        */
-      roomType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

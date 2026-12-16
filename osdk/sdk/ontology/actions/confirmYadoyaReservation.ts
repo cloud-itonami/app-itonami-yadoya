@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace confirmYadoyaReservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     checkInDate: {
       displayName: 'CheckInDate';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace confirmYadoyaReservation {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    confirmationCode: {
+      displayName: 'ConfirmationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +65,29 @@ export namespace confirmYadoyaReservation {
       nullable: false;
       type: 'string';
     };
-    guestName: {
-      displayName: 'GuestName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    initiatorType: {
-      displayName: 'InitiatorType';
+    guestCount: {
+      displayName: 'GuestCount';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'integer';
     };
     isConfirmed: {
       displayName: 'IsConfirmed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalAmount: {
       displayName: 'TotalAmount';
@@ -92,12 +110,16 @@ export namespace confirmYadoyaReservation {
   };
 
   /**
-   * Marks a reservation as confirmed, triggering downstream settlement processing.
+   * Marks a reservation as confirmed by the hotel, setting isConfirmed to true and assigning the confirmationCode.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly checkInDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly checkOutDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly confirmationCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,11 +131,13 @@ export namespace confirmYadoyaReservation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guestName: ActionParam.PrimitiveType<'string'>;
-
-    readonly initiatorType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly guestCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalAmount?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -125,7 +149,7 @@ export namespace confirmYadoyaReservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a reservation as confirmed, triggering downstream settlement processing.
+     * Marks a reservation as confirmed by the hotel, setting isConfirmed to true and assigning the confirmationCode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmYadoyaReservation.Params,
@@ -140,22 +164,25 @@ export namespace confirmYadoyaReservation {
 }
 
 /**
- * Marks a reservation as confirmed, triggering downstream settlement processing.
+ * Marks a reservation as confirmed by the hotel, setting isConfirmed to true and assigning the confirmationCode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} checkInDate
  * @param {ActionParam.PrimitiveType<"timestamp">} checkOutDate
+ * @param {ActionParam.PrimitiveType<"string">} confirmationCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guestName
- * @param {ActionParam.PrimitiveType<"string">} [initiatorType]
+ * @param {ActionParam.PrimitiveType<"integer">} [guestCount]
  * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [totalAmount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace confirmYadoyaReservation {
 export interface confirmYadoyaReservation extends ActionDefinition<confirmYadoyaReservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmYadoyaReservation';
-    description: 'Marks a reservation as confirmed, triggering downstream settlement processing.';
+    description: 'Marks a reservation as confirmed by the hotel, setting isConfirmed to true and assigning the confirmationCode.';
     displayName: 'Confirm Reservation';
     modifiedEntities: {
       YadoyaReservation: {
